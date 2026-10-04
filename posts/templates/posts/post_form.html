@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post %}Edit Post{% else %}Add Post{% endif %} | Quora Lite{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{% if post %}Edit Post{% else %}Add Post{% endif %}</h1>
+    <form method="post" class="content-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button" type="submit">{% if post %}Save Changes{% else %}Publish Post{% endif %}</button>
+            {% if post %}
+                <a href="{% url 'post_detail' post.pk %}">Cancel</a>
+            {% else %}
+                <a href="{% url 'home' %}">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

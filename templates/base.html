@@ -12,8 +12,24 @@
 
 <body>
 
-    <nav>
-        <a href="/">Quora Lite</a>
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="logo" href="{% url 'home' %}">Quora Lite</a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a class="button" href="{% url 'post_create' %}">Add Post</a>
+                {% if user.is_authenticated %}
+                    <span class="username">{{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button class="nav-button" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Log in</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+        </div>
     </nav>
 
     <main>

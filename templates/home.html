@@ -4,24 +4,27 @@
 
 {% block content %}
 
-<h1>Home Feed</h1>
+<div class="feed-heading">
+    <h1>Home Feed</h1>
+    <p class="muted">Ask a question or share something you learned.</p>
+</div>
 
 {% for post in posts %}
 
-    <article>
-        <h2>{{ post.title }}</h2>
-
-        <p>{{ post.content }}</p>
-
-        <small>
-            {{ post.author.username }}
-            • {{ post.created_at }}
-        </small>
+    <article class="card">
+        <p class="meta">{{ post.author.username }} &middot; {{ post.created_at|date:"M j, Y, g:i a" }}</p>
+        <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+        <p class="post-content">{{ post.content|truncatewords:60|linebreaksbr }}</p>
+        <a class="text-link" href="{% url 'post_detail' post.pk %}">Read post &amp; comments</a>
     </article>
 
 {% empty %}
 
-    <p>No posts yet.</p>
+    <div class="card">
+        <h2>No posts yet.</h2>
+        <p>Start the conversation by adding the first post.</p>
+        <a class="button" href="{% url 'post_create' %}">Add Post</a>
+    </div>
 
 {% endfor %}
 
